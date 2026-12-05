@@ -1,0 +1,539 @@
+
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Giới thiệu - Bếp Nhà Hương</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c1e16;
+    background: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* MENU */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #eee8e1;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-container {
+    min-height: 80px;
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 210px 1fr;
+    align-items: center;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-link {
+    font-size: 14px;
+    padding: 12px 0;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #b85d3b;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #b85d3b;
+}
+
+.logo {
+    text-align: center;
+    line-height: 1;
+}
+
+.logo small {
+    display: block;
+    color: #b85d3b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+}
+
+.logo strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+.cart {
+    border: 1px solid #b9a99a;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #fffaf4;
+    font-size: 13px;
+}
+
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    background: #ffedda;
+    padding: 11px 14%;
+    font-size: 13px;
+    color: #75665b;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+    color: #b85d3b;
+}
+
+/* PHẦN GIỚI THIỆU */
+.about {
+    max-width: 1440px;
+    margin: auto;
+    padding: 62px 4.5%;
+    display: grid;
+    grid-template-columns: 1.75fr 1fr;
+    gap: 18px;
+}
+
+.about-content {
+    background: #fffaf0;
+    border-radius: 17px;
+    padding: 55px;
+    min-height: 500px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    text-align: center;
+    margin: 0 0 30px;
+    color: #172e46;
+}
+
+.about-text {
+    border-left: 1px solid #e8c98e;
+    padding-left: 30px;
+}
+
+.about-text p {
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0 0 17px;
+}
+
+.about-image {
+    min-height: 500px;
+    overflow: hidden;
+    border-radius: 17px;
+}
+
+.about-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 500px;
+    object-fit: cover;
+    display: block;
+}
+
+/* CÂU CHUYỆN THƯƠNG HIỆU */
+.story {
+    padding: 75px 5%;
+    background: #faf6f0;
+    text-align: center;
+}
+
+.story h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    margin: 15px 0;
+}
+
+.story p {
+    max-width: 800px;
+    margin: auto;
+    color: #75665b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.subtitle {
+    color: #b85d3b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* TẦM NHÌN VÀ SỨ MỆNH */
+.vision-mission {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 0 30px;
+}
+
+.vm-row {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 65px;
+    align-items: center;
+    margin-bottom: 80px;
+}
+
+.vm-row.reverse {
+    grid-template-columns: 1fr 1.15fr;
+}
+
+.vm-image {
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.vm-image img {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    display: block;
+}
+
+.vm-content {
+    padding: 20px 0;
+}
+
+.vm-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #172e46;
+    margin: 0 0 28px;
+}
+
+.vm-content p {
+    border-left: 1px solid #e8c98e;
+    padding-left: 30px;
+    color: #26384a;
+    font-size: 14px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* GIÁ TRỊ THƯƠNG HIỆU */
+.values {
+    max-width: 1180px;
+    margin: auto;
+    padding: 65px 5%;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.value-card {
+    padding: 28px;
+    border: 1px solid #efe7dc;
+    border-radius: 12px;
+}
+
+.value-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #a85e40;
+}
+
+.value-card p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #75665b;
+}
+
+/* FOOTER */
+footer {
+    background: #2c1e16;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+}
+
+/* ĐIỆN THOẠI VÀ TABLET */
+@media(max-width: 900px) {
+    .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-left, .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .about {
+        grid-template-columns: 1fr;
+    }
+
+    .about-content {
+        min-height: auto;
+        padding: 35px 25px;
+    }
+
+    .about-image, .about-image img {
+        min-height: 350px;
+    }
+
+    .vision-mission {
+        padding: 35px 5%;
+    }
+
+    .vm-row,
+    .vm-row.reverse {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        margin-bottom: 45px;
+    }
+
+    .vm-image img {
+        height: 350px;
+    }
+
+    .values {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .about-content h1 {
+        font-size: 29px;
+    }
+
+    .about-text {
+        padding-left: 18px;
+    }
+
+    .story h2 {
+        font-size: 32px;
+    }
+
+    .vm-content h2 {
+        font-size: 30px;
+    }
+
+    .cart {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <nav class="nav-left">
+            <a href="gioithieu.html" class="nav-link active">Giới thiệu⌃</a>
+            <a href="sanpham.html" class="nav-link">Sản phẩm</a>
+            <a href="chinhsach.html" class="nav-link">Chính sách</a>
+             </nav>
+
+        <a href="index.html" class="logo">
+            <small>Bếp Nhà</small>
+            <strong>HƯƠNG</strong>
+        </a>
+
+        <div class="nav-right">
+            <a href="index.html#news" class="nav-link">Tin tức</a>
+            <a href="lienhe.html#stores" class="nav-link">Liên hệ</a>
+            <a href="index.html#collection" class="cart">Giỏ hàng (0)</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- ĐƯỜNG DẪN -->
+<div class="breadcrumb">
+    <a href="index.html">Trang chủ</a>
+    <span>/</span>
+    Giới thiệu
+</div>
+
+<main>
+
+<!-- PHẦN CHÀO MỪNG -->
+<section class="about">
+
+    <div class="about-content">
+
+        <h1>Chào mừng bạn đến với Bếp Nhà Hương!</h1>
+
+        <div class="about-text">
+
+            <p>
+                Đây là “ngôi nhà nhỏ” của chúng mình, chắt chiu từ niềm yêu
+                dành cho bánh trái, sự đam mê với hương vị và lòng chân thành
+                được lan tỏa những điều ngọt ngào nhất đến bạn. Ở đây, bạn có
+                thể tìm thấy những “đứa con tinh thần” của chúng mình hiện
+                diện rực rỡ và sống động qua từng sản phẩm chỉn chu và tâm huyết.
+            </p>
+
+            <p>
+                Ở đây, dù chỉ là một cuộc dạo chơi vô tình hay tìm kiếm có
+                chủ đích, chúng mình mong bạn sẽ luôn cảm thấy dễ chịu,
+                hân hoan và chọn được những hương vị thật êm ái để nuông
+                chiều bản thân hoặc sẻ chia cùng người thương quý.
+            </p>
+
+            <p>
+                Chúc bạn có những phút thảnh thơi trong “ngôi nhà hương vị”
+                này và tận hưởng hành trình khám phá thú vị của riêng mình,
+                bạn nhé!
+            </p>
+
+        </div>
+    </div>
+
+    <div class="about-image">
+        <img src="banhwelcome.png" alt="Bánh ngọt Bếp Nhà Hương">
+    </div>
+
+</section>
+
+<!-- TẦM NHÌN VÀ SỨ MỆNH -->
+<section class="vision-mission">
+
+    <!-- TẦM NHÌN -->
+    <div class="vm-row">
+
+        <div class="vm-image">
+            <img src="tamnhin.png" alt="Sản phẩm bánh Bếp Nhà Hương">
+        </div>
+
+        <div class="vm-content">
+
+            <h2>Tầm nhìn</h2>
+
+            <p>
+                Đặt trọn đam mê và tâm huyết trong từng sản phẩm,
+                chúng tôi mong muốn trở thành lựa chọn uy tín hàng
+                đầu của khách hàng, cung cấp những món tráng miệng
+                đặc sắc nhất cho bàn tiệc thêm phần đáng nhớ!
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- SỨ MỆNH -->
+    <div class="vm-row reverse">
+
+        <div class="vm-content">
+
+            <h2>Sứ mệnh</h2>
+
+            <p>
+                Với quyết tâm mang đến những chiếc bánh chất lượng,
+                chúng tôi nỗ lực sáng tạo nên những hương vị khác biệt,
+                độc đáo và ngon miệng để mang đến những trải nghiệm
+                tuyệt vời nhất cho khách hàng; đồng thời xây dựng
+                chuẩn mực mới của hương vị, đó là: không chỉ ngon
+                mà còn chạm đến cảm xúc.
+            </p>
+
+        </div>
+
+        <div class="vm-image">
+            <img src="sumenh.png" alt="Bánh ngọt Bếp Nhà Hương">
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CÂU CHUYỆN THƯƠNG HIỆU -->
+<section class="story">
+
+    <span class="subtitle">CÂU CHUYỆN CỦA CHÚNG MÌNH</span>
+
+    <h2>Gửi trọn tâm huyết trong từng chiếc bánh</h2>
+
+    <p>
+        Bếp Nhà Hương mong muốn mang đến những chiếc bánh thơm ngon,
+        được chăm chút từ nguyên liệu đến thành phẩm. Mỗi chiếc bánh
+        không chỉ là một món ăn mà còn là lời gửi gắm yêu thương,
+        sự tỉ mỉ và niềm vui sẻ chia đến từng khách hàng.
+    </p>
+
+</section>
+
+<!-- GIÁ TRỊ THƯƠNG HIỆU -->
+<section class="values">
+
+    <div class="value-card">
+        <h3>Nguyên liệu chọn lọc</h3>
+        <p>
+            Ưu tiên lựa chọn nguyên liệu chất lượng,
+            chú trọng hương vị tự nhiên trong từng sản phẩm.
+        </p>
+    </div>
+
+    <div class="value-card">
+        <h3>Làm bánh tận tâm</h3>
+        <p>
+            Mỗi mẻ bánh được chuẩn bị cẩn thận,
+            chỉn chu trong từng công đoạn chế biến và hoàn thiện.
+        </p>
+    </div>
+
+    <div class="value-card">
+        <h3>Trao gửi yêu thương</h3>
+        <p>
+            Mong muốn mỗi chiếc bánh khi đến tay khách hàng
+            đều mang lại niềm vui và những khoảnh khắc ngọt ngào.
+        </p>
+    </div>
+
+</section>
+
+</main>
+
+<!-- CHÂN TRANG --><!-- FOOTER -->
+<footer>
+    <h2>Bếp Nhà Hương</h2>
+    <p>Trao gửi yêu thương qua từng chiếc bánh.</p>
+    <p>© 2026 Bếp Nhà Hương. All Rights Reserved.</p>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

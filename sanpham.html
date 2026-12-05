@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sản phẩm - Bếp Nhà Hương</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c1e16;
+    background: #ffffff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* MENU */
+.navbar {
+    background: #ffffff;
+    border-bottom: 1px solid #eee8e1;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 80px;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 210px 1fr;
+    align-items: center;
+}
+
+.nav-left, .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-link {
+    font-size: 14px;
+    padding: 12px 0;
+    border-bottom: 2px solid transparent;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #b85d3b;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #b85d3b;
+}
+
+.logo {
+    text-align: center;
+    line-height: 1;
+}
+
+.logo small {
+    display: block;
+    color: #b85d3b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+}
+
+.logo strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+}
+
+.cart {
+    border: 1px solid #b9a99a;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #fffaf4;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.cart:hover {
+    background: #2c1e16;
+    color: #fffaf4;
+}
+
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    background: #ffedda;
+    padding: 11px 14%;
+    font-size: 13px;
+    color: #75665b;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+    color: #b85d3b;
+}
+
+/* BỐ CỤC NỘI DUNG GIỮ NGUYÊN */
+.container {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 55px 4.5% 75px;
+}
+
+.page-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: #172e46;
+    margin-bottom: 35px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8c98e;
+}
+
+.product-layout {
+    display: grid;
+    grid-template-columns: 270px 1fr;
+    gap: 35px;
+    align-items: start;
+}
+
+/* CỘT DANH MỤC BÊN TRÁI */
+.sidebar {
+    background: #fffaf0;
+    padding: 22px;
+    border-radius: 17px;
+    position: sticky;
+    top: 105px;
+}
+
+.sidebar button {
+    width: 100%;
+    padding: 14px 16px;
+    margin-bottom: 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #ffffff;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    cursor: pointer;
+    color: #2c1e16;
+    transition: 0.25s;
+}
+
+.sidebar button:last-child {
+    margin-bottom: 0;
+}
+
+.sidebar button:hover,
+.sidebar button.active {
+    background: #ffedda;
+    border-color: #e8c98e;
+    color: #b85d3b;
+    font-weight: 600;
+}
+
+.category-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 600;
+    color: #172e46;
+    margin-bottom: 26px;
+    padding-left: 16px;
+    border-left: 2px solid #e8c98e;
+}
+
+/* LƯỚI THẺ BÁNH 3 CỘT GIỮ NGUYÊN */
+.products {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.product-card {
+    border: 1px solid #efe7dc;
+    border-radius: 17px;
+    overflow: hidden;
+    background: #ffffff;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    border-color: #e8c98e;
+    box-shadow: 0 10px 25px rgba(44, 30, 22, 0.06);
+}
+
+.product-image {
+    height: 280px;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.4s;
+}
+
+.product-card:hover img {
+    transform: scale(1.04);
+}
+
+.badges {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.badges span {
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 4px;
+    color: #ffffff;
+    background: #b85d3b;
+}
+
+.badges .new {
+    background: #ffedda;
+    color: #2c1e16;
+}
+
+.product-info {
+    padding: 20px 16px 24px;
+    background: #fffaf0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.product-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px;
+    font-weight: 600;
+    color: #172e46;
+    margin-bottom: 6px;
+}
+
+.product-desc {
+    font-size: 12.5px;
+    color: #75665b;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.price {
+    font-size: 14px;
+    color: #75665b;
+    margin-bottom: 14px;
+}
+
+.price span {
+    color: #b85d3b;
+    font-weight: 600;
+}
+
+.btn-add-cart {
+    width: 100%;
+    background: #ffcf82;
+    color: #2c1e16;
+    border: none;
+    border-radius: 8px;
+    padding: 11px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.btn-add-cart:hover {
+    background: #b85d3b;
+    color: #ffffff;
+}
+
+/* FOOTER */
+footer {
+    background: #2c1e16;
+    color: #ffffff;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-left, .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .breadcrumb {
+        padding: 11px 5%;
+    }
+
+    .product-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        position: static;
+    }
+
+    .products {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 500px) {
+    .products {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="nav-container">
+        <nav class="nav-left">
+            <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+            <a href="sanpham.html" class="nav-link active">Sản phẩm ⌃</a>
+            <a href="chinhsach.html" class="nav-link">Chính sách</a>
+        </nav>
+
+        <a href="index.html" class="logo">
+            <small>Bếp Nhà</small>
+            <strong>HƯƠNG</strong>
+        </a>
+
+        <div class="nav-right">
+            <a href="index.html#news" class="nav-link">Tin tức</a>
+            <a href="lienhe.html" class="nav-link">Liên hệ</a>
+            <a href="#" class="cart">Giỏ hàng (0)</a>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <a href="index.html">Trang chủ</a>
+    <span>/</span>
+    Sản phẩm
+</div>
+
+<main class="container">
+    <h1 class="page-title">Sản phẩm</h1>
+
+    <div class="product-layout">
+        <!-- CỘT DANH MỤC 4 MỤC -->
+        <aside class="sidebar">
+            <button class="active" onclick="filterProducts('all', this)">
+                🎂 &nbsp; TẤT CẢ SẢN PHẨM
+            </button>
+            <button onclick="filterProducts('ngot', this)">
+                🥪 &nbsp; BÁNH NGỌT
+            </button>
+            <button onclick="filterProducts('man', this)">
+                🥐 &nbsp; BÁNH MẶN
+            </button>
+            <button onclick="filterProducts('hop6', this)">
+                🎁 &nbsp; HỘP 6 CÁI
+            </button>
+        </aside>
+
+        <section>
+            <h2 class="category-title" id="categoryTitle">Tất cả sản phẩm</h2>
+
+            <div class="products">
+                <!-- ================= BÁNH NGỌT ================= -->
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Bánh-sừng-bò-bơ-Pháp.png" alt="Bánh sừng bò bơ Pháp">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh sừng bò bơ Pháp</h3>
+                            <p class="product-desc">Bánh croissant cổ điển của chúng tôi, được chế biến chuyên nghiệp với bơ Pháp cao cấp.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>65,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(1)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Bánh-mì-socola.png" alt="Bánh mì socola">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh mì socola</h3>
+                            <p class="product-desc">Những lớp bánh mỏng, sọc vằn cuộn quanh sô cô la đen, vì vậy mỗi miếng cắn đều có sô cô la.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>105,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(2)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Triple-Pistache.png" alt="Triple Pistache">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Triple Pistache</h3>
+                            <p class="product-desc">Vị béo ngậy, mềm mịn và được nướng đậm đà. Toàn bộ bánh đều là hạt dẻ.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>100,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(3)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="banh-quy-cookie.png" alt="The Croookie">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>The Cookie</h3>
+                            <p class="product-desc">sự kết hợp hoàn hảo giữa bánh quy sô cô la chip kinh điển và bánh sừng bò bơ giòn tan kiểu Pháp</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>105,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(4)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Kouign-Amann.png" alt="Kouign Amann">
+                        <div class="badges"><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Kouign Amann</h3>
+                            <p class="product-desc">Bột làm bánh croissant ủ 2 ngày, bơ Pháp, đường caramel.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>78,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(5)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Bánh-sừng-bò-Matcha.png" alt="Bánh sừng bò Matcha">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh sừng bò Matcha</h3>
+                            <p class="product-desc">Kem Chantilly vị matcha, lớp phủ matcha, hạt dẻ cười.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>115,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(6)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Bánh-brownie-chuối.png" alt="Bánh brownie chuối">
+                        <div class="badges"><span>Hot</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh brownie chuối</h3>
+                            <p class="product-desc"> Lớp trên đậm vị sô cô la, lớp dưới giòn tan và có màu caramel.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>95,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(7)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="ngot">
+                    <div class="product-image">
+                        <img src="Bánh-sừng-bò-hạnh-nhân.png" alt="Bánh sừng bò hạnh nhân">
+                        <div class="badges"><span>Hot</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh sừng bò hạnh nhân</h3>
+                            <p class="product-desc">Bánh hạnh nhân và hạnh nhân chiên giòn tự làm.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>85,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(8)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= BÁNH MẶN ================= -->
+                <div class="product-card" data-category="man">
+                    <div class="product-image">
+                        <img src="Croque-giăm-bông-và-phô-mai.png" alt="Croque giăm bông và phô mai">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Croque giăm bông và phô mai</h3>
+                            <p class="product-desc">Giăm bông nông trại, phô mai cheddar và sốt béchamel.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>130,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(9)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="man">
+                    <div class="product-image">
+                        <img src="Croissandog.png" alt="Croissandog">
+                        <div class="badges"><span>Hot</span><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Croissandog</h3>
+                            <p class="product-desc">Xúc xích cao cấp, mù tạt Dijon, phô mai Parmesan và mozzarella.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>132,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(10)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="man">
+                    <div class="product-image">
+                        <img src="Pizza-Margherita.png" alt="Pizza Margherita">
+                        <div class="badges"><span class="new">Mới</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Pizza Margherita</h3>
+                            <p class="product-desc">Pizza Margherita trên đế bánh croissant giòn tan.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>122,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(11)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="man">
+                    <div class="product-image">
+                        <img src="Bánh-sừng-bò-kẹp-salad-trứng.png" alt="Bánh sừng bò kẹp salad trứng">
+                        <div class="badges"><span>Hot</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Bánh sừng bò kẹp salad trứng</h3>
+                            <p class="product-desc">Salad trứng và rau diếp tự làm.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>122,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(12)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ================= HỘP 6 ================= -->
+                <div class="product-card" data-category="hop6">
+                    <div class="product-image">
+                        <img src="Hộp-đồ-ngọt-và-đồ-mặn.png" alt="Hộp đồ ngọt và đồ mặn">
+                        <div class="badges"><span>Hot</span><span class="new">Hộp 6 cái</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Hộp đồ ngọt và đồ mặn</h3>
+                            <p class="product-desc">Ba món ngọt, ba món mặn.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>700,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(13)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="hop6">
+                    <div class="product-image">
+                        <img src="Hộp-dành-cho-người-yêu-socola.png" alt="Hộp dành cho người yêu socola">
+                        <div class="badges"><span>Hot</span><span class="new">Hộp 6 cái</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Hộp dành cho người yêu socola</h3>
+                            <p class="product-desc">Mỗi loại hai chiếc bánh ngọt sô cô la.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>605,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(14)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="hop6">
+                    <div class="product-image">
+                        <img src="Hộp-đồ-ăn-mặn.png" alt="Hộp đồ ăn mặn">
+                        <div class="badges"><span class="new">Hộp 6 cái</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Hộp đồ ăn mặn</h3>
+                            <p class="product-desc">Mỗi loại hai chiếc bánh mặn.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>760,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(15)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="product-card" data-category="hop6">
+                    <div class="product-image">
+                        <img src="Hộp-bơ-Pháp.png" alt="Hộp bơ Pháp">
+                        <div class="badges"><span>Hot</span><span class="new">Hộp 6 cái</span></div>
+                    </div>
+                    <div class="product-info">
+                        <div>
+                            <h3>Hộp bơ Pháp</h3>
+                            <p class="product-desc">Sáu chiếc bánh croissant bơ kiểu Pháp.</p>
+                        </div>
+                        <div>
+                            <p class="price">Giá từ: <span>380,000VND</span></p>
+                            <button class="btn-add-cart" onclick="addToCart(16)">Thêm vào giỏ hàng</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>© 2026 Bếp Nhà Hương – Tiệm Bánh Thủ Công</footer>
+
+<script>
+function filterProducts(category, btn) {
+    document.querySelectorAll('.sidebar button').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+
+    const titleMap = {
+        'all': 'Tất cả sản phẩm',
+        'ngot': 'Bánh ngọt',
+        'man': 'Bánh mặn',
+        'hop6': 'Hộp 6'
+    };
+    document.getElementById('categoryTitle').textContent = titleMap[category] || 'Tất cả sản phẩm';
+
+    document.querySelectorAll('.product-card').forEach(card => {
+        if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+
+<script src="script.js"></script>
+</body>
+</html>
+```[cite: 16]

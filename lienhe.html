@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Liên hệ - Bếp Nhà Hương</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c1e16;
+    background: white;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+/* MENU GIỐNG TRANG GIỚI THIỆU */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #eee8e1;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 80px;
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 210px 1fr;
+    align-items: center;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 0;
+    color: #2c1e16;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #b85d3b;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #b85d3b;
+}
+
+.logo {
+    text-align: center;
+    line-height: 1;
+}
+
+.logo small {
+    display: block;
+    color: #b85d3b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+}
+
+.logo strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #2c1e16;
+}
+
+.cart {
+    border: 1px solid #b9a99a;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #fffaf4;
+    font-size: 13px;
+}
+
+/* ĐƯỜNG DẪN */
+.breadcrumb {
+    background: #ffedda;
+    padding: 11px 14%;
+    font-size: 13px;
+    color: #75665b;
+}
+
+.breadcrumb span {
+    margin: 0 10px;
+    color: #b85d3b;
+}
+
+/* KHU VỰC LIÊN HỆ */
+.contact-section {
+    max-width: 1440px;
+    margin: auto;
+    padding: 62px 4.5%;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 20px;
+    align-items: stretch;
+}
+
+/* THÔNG TIN CỬA HÀNG */
+.contact-info {
+    background: #fffaf0;
+    border-radius: 17px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-info h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    color: #172e46;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* TAB */
+.tabs {
+    display: flex;
+    gap: 20px;
+    border-bottom: 1px solid #e8dfd3;
+    margin-bottom: 25px;
+}
+
+.tabs button {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    cursor: pointer;
+    color: #75665b;
+}
+
+.tabs button.active {
+    color: #b85d3b;
+    border-bottom: 2px solid #b85d3b;
+    font-weight: 600;
+}
+
+/* NỘI DUNG CỬA HÀNG */
+.store-content {
+    border-left: 1px solid #e8c98e;
+    padding-left: 25px;
+}
+
+.store-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 25px;
+    color: #172e46;
+    margin-bottom: 15px;
+}
+
+.store-content p {
+    font-size: 14px;
+    line-height: 2.2;
+    color: #40372f;
+}
+
+.store-content p span {
+    margin-right: 9px;
+    color: #b85d3b;
+}
+
+.store-content a {
+    color: #40372f;
+}
+
+/* BẢN ĐỒ */
+.map {
+    width: 100%;
+    height: 260px;
+    border: none;
+    border-radius: 12px;
+    margin-top: 25px;
+}
+
+/* FORM LIÊN HỆ */
+.contact-form {
+    background: #fffaf0;
+    border-radius: 17px;
+    padding: 45px;
+}
+
+.contact-form .description {
+    text-align: center;
+    font-size: 14px;
+    line-height: 1.9;
+    color: #40372f;
+    margin-bottom: 25px;
+}
+
+.contact-form .description span {
+    color: #b85d3b;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border: 1px solid #ded4c8;
+    border-radius: 7px;
+    margin-bottom: 13px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    color: #2c1e16;
+    background: white;
+    outline: none;
+}
+
+.contact-form input {
+    height: 48px;
+}
+
+.contact-form textarea {
+    height: 145px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #b85d3b;
+    box-shadow: 0 0 0 2px rgba(184,93,59,0.08);
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #aaa;
+}
+
+/* NÚT GỬI */
+.submit-btn {
+    display: block;
+    margin: 5px auto 0;
+    background: #ffd28a;
+    border: none;
+    padding: 13px 28px;
+    border-radius: 7px;
+    color: #2c1e16;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.submit-btn:hover {
+    background: #b85d3b;
+    color: white;
+}
+
+.message {
+    text-align: center;
+    margin-top: 15px;
+    font-size: 13px;
+    color: #b85d3b;
+}
+
+/* FOOTER */
+footer {
+    background: #2c1e16;
+    color: white;
+    text-align: center;
+    padding: 35px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+footer h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #e5b18d;
+}
+
+/* RESPONSIVE */
+@media(max-width: 900px) {
+    .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    .nav-left,
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 30px;
+    }
+}
+
+@media(max-width: 500px) {
+    .nav-left,
+    .nav-right {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    .contact-section {
+        padding: 30px 15px;
+    }
+
+    .contact-info,
+    .contact-form {
+        padding: 22px;
+    }
+
+    .contact-info h1 {
+        font-size: 29px;
+    }
+
+    .tabs {
+        gap: 12px;
+    }
+
+    .breadcrumb {
+        padding: 12px 5%;
+    }
+
+    .map {
+        height: 220px;
+    }
+
+    .cart {
+        display: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <nav class="nav-left">
+            <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+            <a href="sanpham.html" class="nav-link">Sản phẩm</a>
+            <a href="chinhsach.html" class="nav-link">Chính sách</a>
+        </nav>
+
+        <a href="index.html" class="logo">
+            <small>Bếp Nhà</small>
+            <strong>HƯƠNG</strong>
+        </a>
+
+        <div class="nav-right">
+            <a href="index.html#news" class="nav-link">Tin tức</a>
+            <a href="lienhe.html" class="nav-link active">Liên hệ^</a>
+            <a href="index.html#collection" class="cart">Giỏ hàng (0)</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- ĐƯỜNG DẪN -->
+<div class="breadcrumb">
+    <a href="index.html">Trang chủ</a>
+    <span>/</span>
+    Liên hệ
+</div>
+
+<!-- LIÊN HỆ -->
+<main>
+<section class="contact-section">
+
+<div class="contact-container">
+
+    <!-- THÔNG TIN CỬA HÀNG -->
+    <div class="contact-info">
+
+        <h1>Bếp Nhà Hương xin chào!</h1>
+
+        <div class="tabs">
+            <button class="active" onclick="changeStore(0,this)">
+                Cửa hàng chính
+            </button>
+
+            <button onclick="changeStore(1,this)">
+                Đặt bánh & giao hàng
+            </button>
+        </div>
+
+        <div class="store-content" id="storeContent">
+
+            <h3>Địa chỉ cửa hàng</h3>
+
+            <p><span>⌖</span> Địa chỉ: TP. Hồ Chí Minh</p>
+            <p><span>☎</span> Điện thoại: 0914 396 298</p>
+            <p><span>✉</span> Email: caothiquynhhuong253@gmail.com</p>
+            <p><span>◷</span> Giờ mở cửa: 06:00 - 21:00</p>
+
+        </div>
+
+        <iframe
+            class="map"
+            id="storeMap"
+            src="https://maps.google.com/maps?q=tiem%20banh%20TP%20Ho%20Chi%20Minh&t=&z=13&ie=UTF8&iwloc=&output=embed"
+            loading="lazy">
+        </iframe>
+
+    </div>
+
+    <!-- FORM -->
+    <div class="contact-form">
+
+        <p class="description">
+            Quý khách vui lòng điền thông tin theo mẫu bên dưới.
+            Mọi thắc mắc liên quan đến sản phẩm và dịch vụ,
+            chúng mình <span>sẽ cố gắng phản hồi trong thời gian sớm nhất.</span>
+        </p>
+
+        <form id="contactForm">
+
+            <input type="text"
+                   id="name"
+                   placeholder="Họ và tên"
+                   required>
+
+            <input type="email"
+                   id="email"
+                   placeholder="Email"
+                   required>
+
+            <input type="tel"
+                   id="phone"
+                   placeholder="Số điện thoại"
+                   required>
+
+            <input type="text"
+                   id="subject"
+                   placeholder="Tiêu đề"
+                   required>
+
+            <textarea id="content"
+                      placeholder="Nội dung"
+                      required></textarea>
+
+            <button type="submit" class="submit-btn">
+                Gửi ➜
+            </button>
+
+            <div class="message" id="message"></div>
+
+        </form>
+
+    </div>
+
+</div>
+</section>
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <h2>Bếp Nhà Hương</h2>
+    <p>Trao gửi yêu thương qua từng chiếc bánh.</p>
+    <p>© 2026 Bếp Nhà Hương. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+// CHUYỂN ĐỔI CỬA HÀNG
+function changeStore(index, button) {
+
+    document.querySelectorAll('.tabs button').forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    button.classList.add('active');
+
+    const content = document.getElementById('storeContent');
+    const map = document.getElementById('storeMap');
+
+    if(index === 0) {
+
+        content.innerHTML = `
+            <h3>Địa chỉ cửa hàng</h3>
+            <p><span>⌖</span> Địa chỉ: TP. Hồ Chí Minh</p>
+            <p><span>☎</span> Điện thoại: 0914 396 298</p>
+            <p><span>✉</span> Email: caothiquynhhuong253@gmail.com</p>
+            <p><span>◷</span> Giờ mở cửa: 06:00 - 21:00</p>
+        `;
+
+        map.src = "https://maps.google.com/maps?q=tiem%20banh%20TP%20Ho%20Chi%20Minh&t=&z=13&ie=UTF8&iwloc=&output=embed";
+
+    } else {
+
+        content.innerHTML = `
+            <h3>Đặt bánh & giao hàng</h3>
+            <p><span>⌖</span> Khu vực phục vụ: TP. Hồ Chí Minh</p>
+            <p><span>☎</span> Hotline: 0375 514 417</p>
+            <p><span>✉</span> Email: caothiquynhhuong253@gmail.com</p>
+            <p><span>◷</span> Nhận đặt bánh: 06:00 - 21:00</p>
+        `;
+
+        map.src = "https://maps.google.com/maps?q=Ho%20Chi%20Minh%20City&t=&z=12&ie=UTF8&iwloc=&output=embed";
+    }
+}
+
+// XỬ LÝ FORM
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const subject = document.getElementById('subject').value.trim();
+    const content = document.getElementById('content').value.trim();
+
+    if(!name || !email || !phone || !subject || !content) {
+        document.getElementById('message').innerText =
+            "Vui lòng điền đầy đủ thông tin!";
+        return;
+    }
+
+    document.getElementById('message').innerText =
+        "Cảm ơn bạn đã liên hệ Bếp Nhà Hương!";
+
+    this.reset();
+});
+
+</script>
+<script src="script.js"></script>
+</body>
+</html>

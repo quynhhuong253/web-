@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bếp Nhà Hương - Tiệm Bánh Thủ Công</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Dancing+Script:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #2c1e16;
+    background: #fff;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+}
+
+/* MENU */
+.navbar {
+    background: white;
+    border-bottom: 1px solid #eee8e1;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.nav-container {
+    min-height: 80px;
+    max-width: 1440px;
+    margin: auto;
+    padding: 0 5%;
+    display: grid;
+    grid-template-columns: 1fr 210px 1fr;
+    align-items: center;
+}
+
+.nav-left,
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    white-space: nowrap;
+}
+
+.nav-right {
+    justify-content: flex-end;
+}
+
+.nav-link {
+    font-size: 14px;
+    font-weight: 400;
+    padding: 12px 0;
+    color: #2c1e16;
+    transition: .3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #b85d3b;
+}
+
+.nav-link.active {
+    border-bottom: 2px solid #b85d3b;
+}
+
+/* LOGO */
+.logo {
+    text-align: center;
+    line-height: 1;
+}
+
+.logo small {
+    display: block;
+    color: #b85d3b;
+    font-family: 'Dancing Script', cursive;
+    font-size: 19px;
+}
+
+.logo strong {
+    display: block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    letter-spacing: 3px;
+    color: #2c1e16;
+}
+
+/* GIỎ HÀNG */
+.cart {
+    border: 1px solid #b9a99a;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: #fffaf4;
+    font-size: 13px;
+    color: #2c1e16;
+    transition: .3s;
+}
+
+.cart:hover {
+    background: #ffedda;
+    border-color: #b85d3b;
+}
+
+/* BANNER THÔNG BÁO */
+.announcement-bar {
+    background: #2c1e16;
+    color: #fffaf0;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+/* BANNER CHÍNH */
+.hero {
+    background: #faf6f0;
+    padding: 55px 5%;
+}
+
+.hero-inner {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 55px;
+    align-items: center;
+}
+
+.subtitle {
+    color: #b85d3b;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+}
+
+.hero-text h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px;
+    line-height: 1.15;
+    color: #172e46;
+    margin: 20px 0;
+}
+
+.hero-text p {
+    color: #75665b;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.hero-visual img {
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+}
+
+/* SẢN PHẨM NỔI BẬT */
+.featured-section {
+    max-width: 1400px;
+    margin: auto;
+    padding: 65px 5%;
+    text-align: center;
+}
+
+.featured-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #172e46;
+    margin-bottom: 30px;
+}
+
+.filter-tabs {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.tab-btn {
+    padding: 10px 22px;
+    border: 1px solid #e8ddd0;
+    border-radius: 30px;
+    background: white;
+    color: #75665b;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.tab-btn:hover,
+.tab-btn.active {
+    background: #2c1e16;
+    color: white;
+    border-color: #2c1e16;
+}
+
+/* LƯỚI SẢN PHẨM */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 25px;
+}
+
+.cake-card-350 {
+    border: 1px solid #d8cec2;
+    border-radius: 18px;
+    overflow: hidden;
+    background: white;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.cake-card-350:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 25px rgba(44,30,22,.1);
+}
+
+.cake-img-box {
+    position: relative;
+    height: 280px;
+    overflow: hidden;
+}
+
+.cake-img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.cake-card-350:hover img {
+    transform: scale(1.05);
+}
+
+.badge-stack {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.badge-hot,
+.badge-new {
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+}
+
+.badge-hot {
+    background: #b85d3b;
+    color: white;
+}
+
+.badge-new {
+    background: #ffedda;
+    color: #2c1e16;
+}
+
+.cake-details {
+    padding: 15px 12px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    justify-content: space-between;
+}
+
+.cake-details h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    color: #172e46;
+    margin-bottom: 15px;
+}
+
+.cake-price-line {
+    font-size: 13px;
+    color: #75665b;
+    margin-bottom: 12px;
+}
+
+.cake-price-line span {
+    color: #b85d3b;
+    font-weight: 700;
+}
+
+.btn-add-350 {
+    background: #ffcf82;
+    color: #2c1e16;
+    border: none;
+    border-radius: 7px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.btn-add-350:hover {
+    background: #b85d3b;
+    color: white;
+}
+
+.featured-footer {
+    margin-top: 35px;
+    border-top: 3px solid #ffcf82;
+    padding-top: 25px;
+}
+
+.btn-see-more {
+    display: inline-block;
+    background: #ffcf82;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-size: 13px;
+    color: #2c1e16;
+    transition: .3s;
+}
+
+.btn-see-more:hover {
+    background: #b85d3b;
+    color: white;
+}
+
+/* CAM KẾT CHẤT LƯỢNG */
+.pillars-bar {
+    background: #faf6f0;
+    border-top: 1px solid #efe7dc;
+    border-bottom: 1px solid #efe7dc;
+    padding: 65px 5%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    color: #172e46;
+    margin-top: 12px;
+}
+
+.pillars-wrap {
+    max-width: 1240px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.pillar-box {
+    background: white;
+    padding: 28px;
+    border-radius: 12px;
+    border: 1px solid #efe7dc;
+}
+
+.pillar-box span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 30px;
+    color: #b85d3b;
+    font-weight: 700;
+}
+
+.pillar-box h4 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    color: #172e46;
+    margin: 10px 0;
+}
+
+.pillar-box p {
+    color: #75665b;
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* TIN TỨC */
+.news-section {
+    max-width: 1250px;
+    margin: auto;
+    padding: 65px 5%;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.news-card {
+    border: 1px solid #efe7dc;
+    border-radius: 12px;
+    overflow: hidden;
+    background: white;
+}
+
+.news-card img {
+    width: 100%;
+    height: 230px;
+    object-fit: cover;
+    display: block;
+}
+
+.news-content {
+    padding: 22px;
+}
+
+.news-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #172e46;
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.news-content p {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #75665b;
+}
+
+/* FOOTER */
+footer {
+    background: #2c1e16;
+    color: white;
+    text-align: center;
+    padding: 28px;
+    font-size: 13px;
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pillars-wrap {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nav-container {
+        padding: 0 3%;
+    }
+
+    .nav-left,
+    .nav-right {
+        gap: 14px;
+    }
+}
+
+@media(max-width: 750px) {
+    .nav-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .nav-left,
+    .nav-right {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .hero-text h1 {
+        font-size: 34px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 500px) {
+    .product-grid,
+    .pillars-wrap {
+        grid-template-columns: 1fr;
+    }
+
+    .cake-img-box {
+        height: 300px;
+    }
+
+    .logo {
+        order: -1;
+        width: 100%;
+    }
+
+    .cart {
+        display: inline-block;
+    }
+
+    .featured-title,
+    .section-heading h2 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MENU -->
+<header class="navbar">
+    <div class="nav-container">
+
+        <nav class="nav-left">
+
+            <div class="dropdown">
+                <a href="gioithieu.html" class="nav-link">Giới thiệu</a>
+                <div class="dropdown-menu">
+                </div>
+            </div>
+
+            <div class="dropdown">
+                <a href="sanpham.html" class="nav-link active">Sản phẩm ⌃</a>
+                <div class="dropdown-menu">
+                 </div>
+            </div>
+
+            <a href="chinhsach.html" class="nav-link">Chính sách</a>
+
+        </nav>
+
+        <a href="index.html" class="logo">
+            <small>Bếp Nhà</small>
+            <strong>HƯƠNG</strong>
+        </a>
+
+        <div class="nav-right">
+            <a href="#news" class="nav-link">Tin tức</a>
+            <a href="lienhe.html" class="nav-link">Liên hệ</a>
+            <a href="#collection" class="cart">Giỏ hàng (0)</a>
+        </div>
+
+    </div>
+</header>
+
+<!-- BANNER CHÍNH -->
+<section class="hero" id="home">
+    <div class="hero-inner">
+
+        <div class="hero-text">
+            <span class="subtitle">BẾP NHÀ HƯƠNG • ARTISAN BAKERY</span>
+
+            <h1>Nghệ Thuật Bánh Nướng Từ Bơ Pháp & Men Tự Nhiên</h1>
+
+            <p>
+                Từng lớp bánh ngàn lớp giòn tan, thơm dịu hương bơ
+                lên men và vị ngọt thanh tự nhiên, được làm thủ công
+                tỉ mỉ trong từng mẻ nướng.
+            </p>
+        </div>
+
+        <div class="hero-visual">
+            <img src="bep-nha-huong.png" alt="Bánh nướng Bếp Nhà Hương">
+        </div>
+
+    </div>
+</section>
+
+<!-- SẢN PHẨM NỔI BẬT -->
+<main class="featured-section" id="collection">
+
+    <h2 class="featured-title">Sản phẩm nổi bật</h2>
+
+    <div class="product-grid" id="product-grid">
+
+        <article class="cake-card-350">
+            <div class="cake-img-box">
+                <div class="badge-stack">
+                    <span class="badge-hot">Hot</span>
+                    <span class="badge-new">Mới</span>
+                </div>
+                <img src="Bánh-sừng-bò-bơ-Pháp.png" alt="Bánh sừng bò bơ Pháp">
+            </div>
+            <div class="cake-details">
+                <h3>Bánh sừng bò bơ Pháp</h3>
+                <div>
+                    <p class="cake-price-line">Giá từ: <span>65,000VND</span></p>
+                    <button class="btn-add-350" onclick="addToCart(1)">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cake-card-350">
+            <div class="cake-img-box">
+                <div class="badge-stack">
+                    <span class="badge-hot">Hot</span>
+                    <span class="badge-new">Mới</span>
+                </div>
+                <img src="Bánh-sừng-bò-hạnh-nhân.png" alt="Bánh sừng bò hạnh nhân">
+            </div>
+            <div class="cake-details">
+                <h3>Bánh sừng bò hạnh nhân</h3>
+                <div>
+                    <p class="cake-price-line">Giá từ: <span>86,000VND</span></p>
+                    <button class="btn-add-350" onclick="addToCart(8)">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cake-card-350">
+            <div class="cake-img-box">
+                <div class="badge-stack">
+                    <span class="badge-hot">Hot</span>
+                    <span class="badge-new">Mới</span>
+                </div>
+                <img src="Bánh-mì-socola.png" alt="Bánh mì socola">
+            </div>
+            <div class="cake-details">
+                <h3>Bánh mì socola</h3>
+                <div>
+                    <p class="cake-price-line">Giá từ: <span>85,000VND</span></p>
+                    <button class="btn-add-350" onclick="addToCart(2)">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cake-card-350">
+            <div class="cake-img-box">
+                <div class="badge-stack">
+                    <span class="badge-hot">Hot</span>
+                    <span class="badge-new">Mới</span>
+                </div>
+                <img src="Triple-Pistache.png" alt="Triple Pistache">
+            </div>
+            <div class="cake-details">
+                <h3>Triple Pistache</h3>
+                <div>
+                    <p class="cake-price-line">Giá từ: <span>100,000VND</span></p>
+                    <button class="btn-add-350" onclick="addToCart(3)">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </article>
+
+        <article class="cake-card-350">
+            <div class="cake-img-box">
+                <div class="badge-stack">
+                    <span class="badge-hot">Hot</span>
+                </div>
+                <img src="Bánh-sừng-bò-Matcha.png" alt="Bánh sừng bò Matcha">
+            </div>
+            <div class="cake-details">
+                <h3>Bánh sừng bò Matcha</h3>
+                <div>
+                    <p class="cake-price-line">Giá từ: <span>115,000VND</span></p>
+                    <button class="btn-add-350" onclick="addToCart(6)">Thêm vào giỏ hàng</button>
+                </div>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="featured-footer">
+        <a href="sanpham.html" class="btn-see-more">Xem thêm →</a>
+    </div>
+
+</main>
+
+<!-- CAM KẾT CHẤT LƯỢNG -->
+<section class="pillars-bar" id="commitments">
+
+    <div class="section-heading">
+        <span class="subtitle">CHẤT LƯỢNG TẠO NÊN THƯƠNG HIỆU</span>
+        <h2>Vì Sao Bếp Nhà Hương Được Tin Chọn?</h2>
+    </div>
+
+    <div class="pillars-wrap">
+
+        <div class="pillar-box">
+            <span>01</span>
+            <h4>Tự Nhiên – Ít Ngọt</h4>
+            <p>Sử dụng đường hữu cơ và vị ngọt thanh từ trái cây tươi, tốt cho sức khỏe.</p>
+        </div>
+
+        <div class="pillar-box">
+            <span>02</span>
+            <h4>Bơ Pháp & Men Tự Nhiên</h4>
+            <p>Sử dụng bơ chất lượng cùng quy trình ủ men tự nhiên thủ công.</p>
+        </div>
+
+        <div class="pillar-box">
+            <span>03</span>
+            <h4>Nướng Mới Mỗi Sáng</h4>
+            <p>Cam kết bánh tươi trong ngày, chú trọng chất lượng từng sản phẩm.</p>
+        </div>
+
+        <div class="pillar-box">
+            <span>04</span>
+            <h4>Giao Hàng Chỉn Chu</h4>
+            <p>Hộp đựng được chuẩn bị cẩn thận, giúp giữ trọn hình dáng và chất lượng bánh.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- TIN TỨC -->
+<section class="news-section" id="news">
+
+    <div class="section-heading">
+        <span class="subtitle">NEWS & STORIES</span>
+        <h2>Tin Tức – Sự Kiện</h2>
+    </div>
+
+    <div class="news-grid">
+
+        <article class="news-card">
+            <img src="bi-quyet.png" alt="Croissant">
+            <div class="news-content">
+                <span class="subtitle">27.11.2026</span>
+                <h3>Bí quyết tạo nên chiếc Croissant giòn tan</h3>
+                <p>Khám phá quy trình làm bánh ngàn lớp thơm ngon tại Bếp Nhà Hương.</p>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="huong-vi.png" alt="Bánh Tiramisu">
+            <div class="news-content">
+                <span class="subtitle">01.12.2026</span>
+                <h3>Những hương vị bánh đặc biệt</h3>
+                <p>Mỗi chiếc bánh là sự kết hợp hài hòa giữa nguyên liệu và tâm huyết.</p>
+            </div>
+        </article>
+
+        <article class="news-card">
+            <img src="trao-gui.png" alt="Bánh kem">
+            <div class="news-content">
+                <span class="subtitle">03.12.2026</span>
+                <h3>Trao gửi yêu thương qua từng chiếc bánh</h3>
+                <p>Bếp Nhà Hương luôn mong muốn mang đến những khoảnh khắc ngọt ngào.</p>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    © 2026 Bếp Nhà Hương – Tiệm Bánh Thủ Công
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
